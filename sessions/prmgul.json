@@ -1,0 +1,195 @@
+{
+    "cookies": [
+        {
+            "name": "__cf_bm",
+            "value": "5dQxYHxXA1ftt9.QtLUYmv3USud_s6ShMPKDjueDBG8-1781275364.507853-1.0.1.1-eSkKPIJ3_vMcEY0sCPkFVbnT8t08EyeoT2AK5NHeuGuhJ9JDbpOov9cvQachxC3qGH_Ezaxa6jp0YfTIg3BB6qlQrzeRqT.eP4Zfk4D6Wdyu4WTAy6OtyP6JjZ.9r1o_",
+            "domain": ".x.com",
+            "path": "/",
+            "expires": 1781277139.530344,
+            "httpOnly": true,
+            "secure": true,
+            "sameSite": "None"
+        },
+        {
+            "name": "__cuid",
+            "value": "8d9d9dd8-f77f-4872-a430-44ce4759f6c3",
+            "domain": ".x.com",
+            "path": "/",
+            "expires": 1815835518,
+            "httpOnly": false,
+            "secure": false,
+            "sameSite": "None"
+        },
+        {
+            "name": "__eoi",
+            "value": "ID=99343b4ed2a952a2:T=1781275436:RT=1781275436:S=AA-Afjak4kvVfcHApv-9zVnz0Nnt",
+            "domain": ".x.com",
+            "path": "/",
+            "expires": 1796827436,
+            "httpOnly": false,
+            "secure": true,
+            "sameSite": "None"
+        },
+        {
+            "name": "__gads",
+            "value": "ID=b99612b1fe793ce2:T=1781275436:RT=1781275436:S=ALNI_MawJrQqikUPbXGY-_91C182QBkz5g",
+            "domain": ".x.com",
+            "path": "/",
+            "expires": 1814971436,
+            "httpOnly": false,
+            "secure": true,
+            "sameSite": "None"
+        },
+        {
+            "name": "__gpi",
+            "value": "UID=000013cbb51b2bb9:T=1781275436:RT=1781275436:S=ALNI_Ma26alEJjeBOaoE3ZsknIXydY7izw",
+            "domain": ".x.com",
+            "path": "/",
+            "expires": 1814971436,
+            "httpOnly": false,
+            "secure": true,
+            "sameSite": "None"
+        },
+        {
+            "name": "_twitter_sess",
+            "value": "BAh7CCIKZmxhc2hJQzonQWN0aW9uQ29udHJvbGxlcjo6Rmxhc2g6OkZsYXNo%250ASGFzaHsABjoKQHVzZWR7ADofbGFzdF9wYXNzd29yZF9jb25maXJtYXRpb24i%250AFTE3ODEyNzU2MTM5MDYwMDA6HnBhc3N3b3JkX2NvbmZpcm1hdGlvbl91aWQi%250AGDIwNjU0MjY4MTM0MjYyMTY5NjA%253D--2223c668d62ad5412baf98a93909863bcdda964a",
+            "domain": ".x.com",
+            "path": "/",
+            "expires": -1,
+            "httpOnly": true,
+            "secure": true,
+            "sameSite": "None"
+        },
+        {
+            "name": "auth_token",
+            "value": "1f25cfac37127bd01528f8b775ba9235c05519b1",
+            "domain": ".x.com",
+            "path": "/",
+            "expires": 1812811409.070568,
+            "httpOnly": true,
+            "secure": true,
+            "sameSite": "None"
+        },
+        {
+            "name": "ct0",
+            "value": "6e10cc8a5e93e69413258765100e8e7f6c8f1a3d2cd491e994764ca437d5a4eb1a7a7d80523e3585a2d5f310648c5e82ded8f956195047757d66c7a5f1b0e3554ab43a84167d613b93fa83568772adfc",
+            "domain": ".x.com",
+            "path": "/",
+            "expires": 1815835409.672041,
+            "httpOnly": false,
+            "secure": true,
+            "sameSite": "Lax"
+        },
+        {
+            "name": "external_referer",
+            "value": "padhuUp37zjgzgv1mFWxJ12Ozwit7owX|0|8e8t2xd8A2w%3D",
+            "domain": ".x.com",
+            "path": "/",
+            "expires": 1781880140.522416,
+            "httpOnly": false,
+            "secure": true,
+            "sameSite": "None"
+        },
+        {
+            "name": "gt",
+            "value": "2065444692683108515",
+            "domain": ".x.com",
+            "path": "/",
+            "expires": 1781284338.683079,
+            "httpOnly": false,
+            "secure": true,
+            "sameSite": "None"
+        },
+        {
+            "name": "guest_id",
+            "value": "v1%3A178127536347420634",
+            "domain": ".x.com",
+            "path": "/",
+            "expires": 1815489738.582975,
+            "httpOnly": false,
+            "secure": true,
+            "sameSite": "None"
+        },
+        {
+            "name": "guest_id_ads",
+            "value": "v1%3A178127536347420634",
+            "domain": ".x.com",
+            "path": "/",
+            "expires": 1815835575.559525,
+            "httpOnly": false,
+            "secure": true,
+            "sameSite": "None"
+        },
+        {
+            "name": "guest_id_marketing",
+            "value": "v1%3A178127536347420634",
+            "domain": ".x.com",
+            "path": "/",
+            "expires": 1815835575.55962,
+            "httpOnly": false,
+            "secure": true,
+            "sameSite": "None"
+        },
+        {
+            "name": "personalization_id",
+            "value": "\"v1_ytf7iWqrZ9sjxl4mfRq38w==\"",
+            "domain": ".x.com",
+            "path": "/",
+            "expires": 1815835338.925356,
+            "httpOnly": false,
+            "secure": true,
+            "sameSite": "None"
+        },
+        {
+            "name": "twid",
+            "value": "u%3D2065426813426216960",
+            "domain": ".x.com",
+            "path": "/",
+            "expires": 1812811575.559663,
+            "httpOnly": false,
+            "secure": true,
+            "sameSite": "None"
+        },
+        {
+            "name": "__cuid",
+            "value": "8d9d9dd8-f77f-4872-a430-44ce4759f6c3",
+            "domain": "x.com",
+            "path": "/",
+            "expires": 1815835518,
+            "httpOnly": false,
+            "secure": false,
+            "sameSite": "None"
+        },
+        {
+            "name": "g_state",
+            "value": "{\"i_l\":0,\"i_ll\":1781275340612,\"i_b\":\"mGJmipf7th5lhmh9E8MafPh8BN1w6s2xtMpZUj02Eeg\",\"i_e\":{\"enable_itp_optimization\":24},\"i_et\":1781275340559}",
+            "domain": "x.com",
+            "path": "/",
+            "expires": 1796827340,
+            "httpOnly": false,
+            "secure": false,
+            "sameSite": "None"
+        },
+        {
+            "name": "lang",
+            "value": "en",
+            "domain": "x.com",
+            "path": "/",
+            "expires": -1,
+            "httpOnly": false,
+            "secure": false,
+            "sameSite": "None"
+        }
+    ],
+    "origins": [
+        {
+            "origin": "https://x.com",
+            "localStorage": [
+                {
+                    "name": "__cuid",
+                    "value": "8d9d9dd8-f77f-4872-a430-44ce4759f6c3"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X Auto-Poster - Çoklu Hesap Paylaşım Sistemi</title>
+    <!-- Google Fonts: Outfit and Fira Code for logs -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="background-decorations">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo-area">
+                <span class="logo-x">X</span>
+                <h1>Auto-Poster</h1>
+            </div>
+            <div class="status-group">
+                <div class="system-status">
+                    <span class="pulse-indicator status-online"></span>
+                    <span class="status-text">Sistem Aktif</span>
+                </div>
+                <div class="system-status">
+                    <span class="status-text">Açık Tarayıcı: <strong id="active-browsers-count" style="color: var(--accent-color);">0</strong></span>
+                </div>
+                <div class="system-status">
+                    <span class="status-text">Başarılı Tweet: <strong id="successful-posts-count" style="color: var(--accent-color);">0</strong></span>
+                </div>
+                <div class="system-status synergy-toggle-wrapper">
+                    <span class="status-text">Sinerji Modu</span>
+                    <label class="switch">
+                        <input type="checkbox" id="global-synergy-switch" checked>
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-grid">
+            <!-- Left Side: Left Column (Accounts & Settings) -->
+            <div class="left-column">
+                <section class="glass-panel accounts-panel">
+                    <div class="panel-header">
+                        <h2>Hesap Yönetimi</h2>
+                        <span class="badge" id="account-count">0 Hesap</span>
+                    </div>
+
+                    <form id="add-account-form" class="add-account-form">
+                        <div class="input-group">
+                            <span class="input-prefix">@</span>
+                            <input type="text" id="username-input" placeholder="kullanici_adi" required autocomplete="off">
+                            <button type="submit" class="btn btn-primary">
+                                <span>Ekle</span>
+                                <div class="btn-glow"></div>
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="info-alert">
+                        <p><strong>Bilgi:</strong> Hesap eklediğinizde yerel bir tarayıcı penceresi açılacaktır. Lütfen açılan pencerede manuel giriş yapın. Giriş başarılı olduğunda pencere otomatik kapanacaktır.</p>
+                    </div>
+
+                    <div class="accounts-list-container">
+                        <div id="accounts-list" class="accounts-list">
+                            <!-- Accounts will be dynamically inserted here -->
+                            <div class="list-placeholder">Henüz hesap eklenmemiş.</div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="glass-panel settings-panel">
+                    <div class="panel-header">
+                        <h2>Sistem Ayarları</h2>
+                    </div>
+
+                    <form id="system-settings-form">
+                        <div class="form-group">
+                            <label for="settings-posting-limit">Eş Zamanlı Paylaşım Limiti</label>
+                            <div class="number-input-wrapper">
+                                <input type="number" id="settings-posting-limit" value="5" min="1" max="20" required>
+                            </div>
+                            <span class="input-hint">Aynı anda kaç hesabın paralel tweet atabileceğini sınırlar.</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="settings-engage-limit">Eş Zamanlı Beğeni/RT Limiti</label>
+                            <div class="number-input-wrapper">
+                                <input type="number" id="settings-engage-limit" value="3" min="1" max="20" required>
+                            </div>
+                            <span class="input-hint">Aynı anda kaç hesabın Beğeni/RT yapabileceğini sınırlar.</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="settings-stagger-delay">Tarayıcı Başlatma Gecikmesi (Milisaniye)</label>
+                            <div class="number-input-wrapper">
+                                <input type="number" id="settings-stagger-delay" value="2000" min="0" required>
+                            </div>
+                            <span class="input-hint">Döngülü listede tarayıcıların kaç milisaniye arayla açılacağını belirler (Örn: 2000).</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="settings-synergy-limit">Sinerji Kuyruk Eşzamanlılık Limiti</label>
+                            <div class="number-input-wrapper">
+                                <input type="number" id="settings-synergy-limit" value="2" min="1" max="10" required>
+                            </div>
+                            <span class="input-hint">Kuyruktaki sinerji etkileşimlerinin aynı anda en fazla kaç paralelde yapılacağını sınırlar.</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="settings-synergy-delay">Sinerji İşlemleri Arası Gecikme (Milisaniye)</label>
+                            <div class="number-input-wrapper">
+                                <input type="number" id="settings-synergy-delay" value="15000" min="0" required>
+                            </div>
+                            <span class="input-hint">Sinerji kuyruğundaki her bir beğeni/RT işlemi arasına eklenecek bekleme süresi (Örn: 15000).</span>
+                        </div>
+
+
+                        <button type="submit" class="btn btn-submit" id="btn-save-settings">
+                            <span>Ayarları Kaydet</span>
+                            <div class="btn-glow"></div>
+                        </button>
+                    </form>
+                </section>
+            </div>
+
+            <!-- Right Side: Post Composer -->
+            <section class="glass-panel composer-panel">
+                <div class="panel-header">
+                    <h2>Gönderi Oluşturucu</h2>
+                </div>
+
+                <div class="tab-headers">
+                    <button type="button" class="tab-btn active" id="tab-single">Tekli Gönderi</button>
+                    <button type="button" class="tab-btn" id="tab-loop">Döngülü Liste</button>
+                    <button type="button" class="tab-btn" id="tab-engage">Oto Beğeni & RT</button>
+                </div>
+
+                <!-- Single Post Panel -->
+                <div id="panel-single" class="tab-panel">
+                    <form id="post-composer-form" enctype="multipart/form-data">
+                        <div class="form-group">
+                            <label for="tweet-text">Paylaşım Metni</label>
+                            <div class="textarea-wrapper">
+                                <textarea id="tweet-text" rows="5" placeholder="Neler oluyor? (Maksimum 280 karakter)" maxlength="280" required></textarea>
+                                <div class="char-counter-container">
+                                    <svg class="progress-ring" width="36" height="36">
+                                        <circle class="progress-ring__circle-bg" stroke="rgba(255,255,255,0.1)" stroke-width="3" fill="transparent" r="14" cx="18" cy="18"/>
+                                        <circle class="progress-ring__circle" id="char-progress" stroke="var(--accent-color)" stroke-width="3" fill="transparent" r="14" cx="18" cy="18"/>
+                                    </svg>
+                                    <span id="char-number">280</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reply-to-url">Yanıtlanacak Tweet Linki (İsteğe Bağlı)</label>
+                            <div class="text-input-wrapper">
+                                <input type="url" id="reply-to-url" placeholder="https://x.com/kullanici/status/1234567890..." autocomplete="off">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Görsel Ekle (İsteğe Bağlı)</label>
+                            <div class="upload-dropzone" id="dropzone">
+                                <input type="file" id="image-input" accept="image/*" class="file-hidden">
+                                <div class="dropzone-content" id="dropzone-default">
+                                    <svg class="upload-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                    </svg>
+                                    <p class="dropzone-text">Görsel sürükleyin veya dosya seçmek için tıklayın</p>
+                                    <span class="dropzone-sub">PNG, JPG veya JPEG (Maks. 5MB)</span>
+                                </div>
+                                <div class="dropzone-preview hidden" id="dropzone-preview">
+                                    <img id="preview-img" src="" alt="Yükleme önizleme">
+                                    <button type="button" class="btn-remove-media" id="btn-remove-image">&times;</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Paylaşım Yapılacak Hesaplar</label>
+                            <div class="target-accounts-wrapper">
+                                <div class="select-all-container">
+                                    <label class="checkbox-container">
+                                        <input type="checkbox" id="select-all-accounts" checked>
+                                        <span class="checkmark"></span>
+                                        Tüm Aktif Hesaplar
+                                    </label>
+                                </div>
+                                <div id="target-accounts-list" class="target-checkbox-grid">
+                                    <!-- Checkboxes will be dynamically inserted here -->
+                                    <div class="list-placeholder-small">Aktif hesap bulunamadı.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-submit" id="btn-submit-post">
+                            <span>Gönderiyi Sıraya Al</span>
+                            <div class="btn-glow"></div>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Loop List Panel -->
+                <div id="panel-loop" class="tab-panel hidden">
+                    <form id="loop-composer-form">
+                        <!-- Active Loop Monitor -->
+                        <div id="active-loop-status" class="loop-status-panel hidden">
+                            <div class="loop-status-header">
+                                <div class="loop-status-title">
+                                    <span class="loop-pulse"></span>
+                                    <span>Aktif Döngü Devam Ediyor</span>
+                                </div>
+                                <button type="button" class="btn btn-stop-loop" id="btn-stop-loop">Döngüyü Durdur</button>
+                            </div>
+                            <div class="loop-details">
+                                <div id="loop-status-progress">Döngü: - | Metin: -</div>
+                                <div id="loop-status-next-action">Hazırlanıyor...</div>
+                                <div class="loop-current-text" id="loop-status-current-text">-</div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="loop-tweets-text">Paylaşılacak Metinlerin Listesi (Her satıra bir metin)</label>
+                            <div class="textarea-wrapper">
+                                <textarea id="loop-tweets-text" rows="6" placeholder="Her satıra bir tweet metni yazın (boş satırlar elenecektir)..." required></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="loop-reply-to-url">Yanıtlanacak Tweet Linki (İsteğe Bağlı)</label>
+                            <div class="text-input-wrapper">
+                                <input type="url" id="loop-reply-to-url" placeholder="https://x.com/kullanici/status/1234567890..." autocomplete="off">
+                            </div>
+                        </div>
+
+                        <div class="loop-config-row">
+                            <div class="number-input-group">
+                                <label for="loop-count">Döngü Sayısı</label>
+                                <div class="number-input-wrapper">
+                                    <input type="number" id="loop-count" value="1" min="1" required>
+                                </div>
+                            </div>
+                            <div class="number-input-group">
+                                <label for="loop-delay">Bekleme Süresi (Saniye)</label>
+                                <div class="number-input-wrapper">
+                                    <input type="number" id="loop-delay" value="60" min="1" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="loop-use-random-image">
+                                <span class="checkmark"></span>
+                                Rastgele Görsel Ekle (loop_images klasöründen)
+                            </label>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Paylaşım Yapılacak Hesaplar</label>
+                            <div class="target-accounts-wrapper">
+                                <div class="select-all-container">
+                                    <label class="checkbox-container">
+                                        <input type="checkbox" id="select-all-accounts-loop" checked>
+                                        <span class="checkmark"></span>
+                                        Tüm Aktif Hesaplar
+                                    </label>
+                                </div>
+                                <div id="target-accounts-list-loop" class="target-checkbox-grid">
+                                    <div class="list-placeholder-small">Aktif hesap bulunamadı.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-submit" id="btn-submit-loop">
+                            <span>Döngülü Paylaşımı Başlat</span>
+                            <div class="btn-glow"></div>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Auto Engage (Like/RT) Panel -->
+                <div id="panel-engage" class="tab-panel hidden">
+                    <form id="engage-composer-form">
+                        <!-- Active Engage Monitor -->
+                        <div id="active-engage-status" class="loop-status-panel hidden">
+                            <div class="loop-status-header">
+                                <div class="loop-status-title">
+                                    <span class="loop-pulse"></span>
+                                    <span>Aktif Beğeni & RT Görevi Devam Ediyor</span>
+                                </div>
+                                <button type="button" class="btn btn-stop-loop" id="btn-stop-engage">Görevi Durdur</button>
+                            </div>
+                            <div class="loop-details">
+                                <div id="engage-status-info">Arama: - | Limit: - | Sıklık: - dk</div>
+                                <div id="engage-status-next-action">Hazırlanıyor...</div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="engage-query">Arama Kelimesi, Hashtag veya Arama Linki</label>
+                            <div class="text-input-wrapper">
+                                <input type="text" id="engage-query" placeholder="Örn: #kpss veya https://x.com/search?q=gundem" required autocomplete="off">
+                            </div>
+                        </div>
+
+                        <div class="loop-config-row">
+                            <div class="number-input-group">
+                                <label for="engage-limit">Tweet Limiti (Her turda)</label>
+                                <div class="number-input-wrapper">
+                                    <input type="number" id="engage-limit" value="5" min="1" required>
+                                </div>
+                            </div>
+                            <div class="number-input-group">
+                                <label for="engage-interval">Kontrol Sıklığı (Dakika)</label>
+                                <div class="number-input-wrapper">
+                                    <input type="number" id="engage-interval" value="10" min="1" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>İşlem Yapılacak Hesaplar</label>
+                            <div class="target-accounts-wrapper">
+                                <div class="select-all-container">
+                                    <label class="checkbox-container">
+                                        <input type="checkbox" id="select-all-accounts-engage" checked>
+                                        <span class="checkmark"></span>
+                                        Tüm Aktif Hesaplar
+                                    </label>
+                                </div>
+                                <div id="target-accounts-list-engage" class="target-checkbox-grid">
+                                    <div class="list-placeholder-small">Aktif hesap bulunamadı.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-submit" id="btn-submit-engage">
+                            <span>Oto Beğeni & RT Görevini Başlat</span>
+                            <div class="btn-glow"></div>
+                        </button>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Row: Real-time logs -->
+        <section class="glass-panel logs-panel">
+            <div class="panel-header">
+                <h2>İşlem Günlüğü (Logs)</h2>
+                <button class="btn btn-text" id="btn-clear-logs">Temizle</button>
+            </div>
+            <div class="logs-console" id="logs-console">
+                <!-- Log statements will be dynamically inserted here -->
+                <div class="log-row info">
+                    <span class="log-time">[Sistem]</span>
+                    <span class="log-message">Konsol hazır. İşlemlerinizi yukarıdaki panelden gerçekleştirebilirsiniz.</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast hidden">
+        <span id="toast-message">Bildirim Mesajı</span>
+    </div>
+
+    <!-- Dynamic JS -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
